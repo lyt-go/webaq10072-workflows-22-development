@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
-    "typecheck": "vue-tsc --noEmit"
+    "typecheck": "vue-tsc --noEmit",
+    "test": "esbuild tests/shift-migration.test.ts --bundle --platform=node --format=esm --outfile=tests/dist/test.mjs --alias:@=./src && node --test tests/dist/test.mjs",
+    "measure:entry": "npm run build && node tests/measure-entry.cjs"
   },
   "dependencies": {
     "vue": "^3.4.21",

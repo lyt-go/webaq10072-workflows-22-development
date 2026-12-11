@@ -1,6 +1,3 @@
-import { listRows } from '@/data/local-store'
-import { MODULE_BY_KEY } from '@/data/modules'
-
 export const materialKinds = ['简报正文', '离线摘录', '发布清单'] as const
 export const receivingDesks = ['早班', '晚班', '发布值守'] as const
 export type MaterialKind = typeof materialKinds[number]
@@ -57,13 +54,6 @@ function handoverAt(ledger: Ledger, key: string) {
   const item = ledger.handovers.find(r => r.id === key)
   if (!item) throw new Error('没有找到此交接')
   return item
-}
-
-export function listSourceRecords() {
-  return ['filter', 'whitelist', 'sanitize', 'batch'].flatMap(module => {
-    const info = MODULE_BY_KEY.get(module)
-    return info ? listRows(module).map(row => ({ module, row: row.id, title: `${info.name} · ${row[info.fields[0]]}`, state: row.status })) : []
-  })
 }
 
 function makeRevision(number: number, body: string, source?: Source): Revision {

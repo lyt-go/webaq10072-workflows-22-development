@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { changeRelease, dispatchMaterial, listSourceRecords, materialKinds, receivingDesks, registerMaterial, reviseMaterial, type Desk, type MaterialKind } from '@/handover/ledger'
+import { changeRelease, dispatchMaterial, materialKinds, receivingDesks, registerMaterial, reviseMaterial, type Desk, type MaterialKind } from '@/handover/ledger'
 import { useLedger } from '@/handover/useLedger'
 
 const { ledger, notice, error, run } = useLedger()
@@ -11,11 +11,14 @@ const source = ref('')
 const selected = ref('')
 const desk = ref<Desk>('早班')
 const keyword = ref('')
-const records = ref<ReturnType<typeof listSourceRecords>>([])
+type SourceRecord = { module: string; row: number; title: string; state: string }
+const records = ref<SourceRecord[]>([])
 const materials = computed(() => ledger.value.materials.filter(r => r.title.includes(keyword.value.trim())))
 const current = computed(() => ledger.value.materials.find(r => r.id === selected.value))
 
-function loadRecords() {
+async function loadRecords() {
+  // 工作台 18 个模块的数据层只在展开关联选项时按需加载
+  const { listSourceRecords } = await import('@/handover/sourceRecords')
   run(() => { records.value = listSourceRecords() }, '已读取现有工作台记录')
 }
 
